@@ -3,90 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>webkit 14.05</title>
+  <title>IrusKit</title>
   <style>
-    body {
-      background: #000;
-      color: #fff;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    * {
       margin: 0;
-      padding: 20px;
-      -webkit-user-select: none;
-      user-select: none;
+      padding: 0;
+      box-sizing: border-box;
     }
-    h1 { font-size: 1.6em; margin-bottom: 0.5em; }
-    .output { font-weight: bold; margin: 1em 0; }
-    .ready { color: #0f0; font-weight: bold; margin: 1em 0; }
-    .line { margin: 0.8em 0; line-height: 1.5; }
-    .ua { font-family: monospace; font-size: 0.9em; color: #ccc; word-break: break-all; }
-    .cta { margin: 1.5em 0; }
-    button {
-      background: #222;
+    body {
+      height: 100vh;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #eee;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 48px;
+      background: rgba(10, 10, 10, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #222;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      z-index: 1000;
+      font-size: 14px;
+    }
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.5px;
       color: #fff;
-      border: 1px solid #444;
-      padding: 10px 24px;
-      font-size: 1em;
-      cursor: pointer;
-      border-radius: 4px;
     }
-    button:hover { background: #333; }
-    footer {
-      margin-top: 2em;
-      background: #000;
-      padding: 10px;
-      font-size: 0.9em;
+    .logo span {
+      color: #3b82f6;
+    }
+    .link a {
       color: #aaa;
+      text-decoration: none;
+      font-size: 13px;
     }
-    footer a { color: #3b82f6; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    .link a:hover {
+      color: #fff;
+    }
+    iframe {
+      position: absolute;
+      top: 48px;
+      left: 0;
+      width: 100%;
+      height: calc(100vh - 48px);
+      border: none;
+    }
   </style>
 </head>
 <body>
-  <h1>webkit 14.05</h1>
+  <header>
+    <div class="logo">Irus<span>Kit</span></div>
+    <div class="link">
+      <a href="https://fatjasun.github.io/kit14.05/" target="_blank" rel="noopener">Open original</a>
+    </div>
+  </header>
 
-  <div class="output">OUTPUT PS4 14.05</div>
-
-  <div class="ready">READY</div>
-
-  <div class="line"><strong>Xirus</strong> // PS4 14.05 // GoldHEN</div>
-
-  <div class="line">
-    KEX app
-    <div class="ua">Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36 Edg/148.0.0.0 // attempt 1</div>
-  </div>
-
-  <div class="cta">
-    <div class="line"><strong>Xirus</strong> press START to run</div>
-    <button id="startBtn">START</button>
-  </div>
-
-  <footer>
-    © Xirus · fix by <a href="https://discord.gg/tXMZmU5NE2" target="_blank" rel="noopener">@Fatapotamis_</a> · 
-    <a href="results.log">LOG</a>
-  </footer>
-
-  <script>
-    document.addEventListener('contextmenu', e => e.preventDefault());
-    document.addEventListener('keydown', e => {
-      if (
-        (e.ctrlKey && (e.key === 's' || e.key === 'u' || e.key === 'S' || e.key === 'U')) ||
-        (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) ||
-        e.key === 'F12'
-      ) {
-        e.preventDefault();
-        return false;
-      }
-    });
-
-    const btn = document.getElementById('startBtn');
-    btn.addEventListener('click', () => {
-      btn.textContent = 'RUNNING...';
-      btn.disabled = true;
-      setTimeout(() => {
-        btn.textContent = 'START';
-        btn.disabled = false;
-      }, 2500);
-    });
-  </script>
+  <iframe
+    src="https://fatjasun.github.io/kit14.05/"
+    title="webkit 14.05"
+    allowfullscreen
+  ></iframe>
 </body>
 </html>
